@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Soluklan veli sayfası</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/assets/soluklan.css">
+<!-- Çocuk hesabı veli onayı (Ali, 29 Kasım 2026): veli e-postalarındaki soluklan.app/veli bağlantısı sunucudaki veli
+     sayfasına (api.soluklan.app/v1/veli/sayfa) yönlenir; sorgu (belirteç) aynen taşınır, bu sayfa ağa başka bir şey
+     göndermez ve sorguyu saklamaz. Elle yazılır (site_build.py üretmez). -->
+<script>location.replace("https://api.soluklan.app/v1/veli/sayfa" + location.search + location.hash);</script>
+</head>
+<body>
+<main style="max-width:28rem;margin:18vh auto;padding:0 1rem;text-align:center">
+  <p>Veli sayfası açılıyor…</p>
+  <p><a id="git" href="https://api.soluklan.app/v1/veli/sayfa">Açılmazsa buraya dokunun</a></p>
+</main>
+<script>document.getElementById("git").href = "https://api.soluklan.app/v1/veli/sayfa" + location.search;</script>
+</body>
+</html>
