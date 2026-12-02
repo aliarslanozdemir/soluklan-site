@@ -167,15 +167,14 @@ main { display: flex; flex-direction: column; align-items: center; text-align: c
   <div class="metin">
     <p class="eyebrow" data-m="ust">SAYFA BULUNAMADI</p>
     <h1 data-m="baslik">Bu sayfa burada değil.</h1>
-    <p class="lede" data-m="cumle">Taşınmış ya da adresi yanlış yazılmış olabilir. Bir nefes al, ana sayfadan devam et.</p>
+    <p class="lede" data-m="cumle">Taşınmış ya da adresi yanlış yazılmış olabilir. Derin bir nefes al, ana sayfadan devam et.</p>
     <a class="btn" href="/" data-href="ana" data-m="don">Ana sayfaya dön</a>
   </div>
   <nav class="oneri" aria-labelledby="oneri-baslik" hidden>
     <h2 id="oneri-baslik" data-m="oneri">Bunu mu arıyordun?</h2>
     <ul id="oneri-liste"></ul>
   </nav>
-  <nav class="sik" aria-labelledby="sik-baslik">
-    <h2 id="sik-baslik" data-m="sik">Sık bakılanlar</h2>
+  <nav class="sik">
     <ul>
       <li><a href="/rehber/" data-href="rehber"><span data-m="rehber">Rehber</span></a></li>
       <li><a href="/destek.html" data-href="destek"><span data-m="destek">Destek</span></a></li>
@@ -209,25 +208,25 @@ main { display: flex; flex-direction: column; align-items: center; text-align: c
   var METIN = {
     tr: { kod: "tr", kok: "/", rehber: "rehber/", destek: "destek.html", gizlilik: "gizlilik.html",
       sekme: "Sayfa bulunamadı", ust: "SAYFA BULUNAMADI", baslik: "Bu sayfa burada değil.",
-      cumle: "Taşınmış ya da adresi yanlış yazılmış olabilir. Bir nefes al, ana sayfadan devam et.",
+      cumle: "Taşınmış ya da adresi yanlış yazılmış olabilir. Derin bir nefes al, ana sayfadan devam et.",
       don: "Ana sayfaya dön", oneri: "Bunu mu arıyordun?",
       sik: "Sık bakılanlar",
       ad_rehber: "Rehber", ad_destek: "Destek", ad_gizlilik: "Gizlilik", ad_indir: "Uygulamayı indir" },
     en: { kod: "en", kok: "/en/", rehber: "guide/", destek: "support.html", gizlilik: "privacy.html",
       sekme: "Page not found", ust: "PAGE NOT FOUND", baslik: "This page isn’t here.",
-      cumle: "It may have moved, or there’s a typo in the address. Take a breath and carry on from the home page.",
+      cumle: "It may have moved, or there’s a typo in the address. Take a deep breath and carry on from the home page.",
       don: "Back to home", oneri: "Were you looking for this?",
       sik: "Popular pages",
       ad_rehber: "Guide", ad_destek: "Support", ad_gizlilik: "Privacy", ad_indir: "Get the app" },
     de: { kod: "de", kok: "/de/", rehber: "ratgeber/", destek: "hilfe.html", gizlilik: "datenschutz.html",
       sekme: "Seite nicht gefunden", ust: "SEITE NICHT GEFUNDEN", baslik: "Diese Seite gibt es hier nicht.",
-      cumle: "Vielleicht ist sie umgezogen, oder in der Adresse steckt ein Tippfehler. Atme einmal durch und mach auf der Startseite weiter.",
+      cumle: "Vielleicht ist sie umgezogen, oder in der Adresse steckt ein Tippfehler. Atme einmal tief durch und mach auf der Startseite weiter.",
       don: "Zur Startseite", oneri: "Hast du das gesucht?",
       sik: "Häufig gesucht",
       ad_rehber: "Ratgeber", ad_destek: "Hilfe", ad_gizlilik: "Datenschutz", ad_indir: "App laden" },
     fr: { kod: "fr", kok: "/fr/", rehber: "guide/", destek: "aide.html", gizlilik: "confidentialite.html",
       sekme: "Page introuvable", ust: "PAGE INTROUVABLE", baslik: "Cette page n’est pas ici.",
-      cumle: "Elle a peut-être changé d’adresse, ou il y a une faute de frappe. Respire un coup et repars de l’accueil.",
+      cumle: "Elle a peut-être changé d’adresse, ou il y a une faute de frappe. Respire profondément et repars de l’accueil.",
       don: "Retour à l’accueil", oneri: "Tu cherchais ceci ?",
       sik: "Pages les plus consultées",
       ad_rehber: "Guide", ad_destek: "Aide", ad_gizlilik: "Confidentialité", ad_indir: "Télécharger l’app" },
@@ -239,13 +238,13 @@ main { display: flex; flex-direction: column; align-items: center; text-align: c
       ad_rehber: "Guía", ad_destek: "Ayuda", ad_gizlilik: "Privacidad", ad_indir: "Descargar la app" },
     it: { kod: "it", kok: "/it/", rehber: "guida/", destek: "assistenza.html", gizlilik: "privacy.html",
       sekme: "Pagina non trovata", ust: "PAGINA NON TROVATA", baslik: "Questa pagina non è qui.",
-      cumle: "Forse è stata spostata, o c’è un errore nell’indirizzo. Fai un bel respiro e riparti dalla home.",
+      cumle: "Forse è stata spostata, o c’è un errore nell’indirizzo. Fai un respiro profondo e riparti dalla home.",
       don: "Torna alla home", oneri: "Cercavi questo?",
       sik: "Le pagine più visitate",
       ad_rehber: "Guida", ad_destek: "Assistenza", ad_gizlilik: "Privacy", ad_indir: "Scarica l’app" },
     ar: { kod: "ar", yon: "rtl", kok: "/ar/", rehber: "dalil/", destek: "dam.html", gizlilik: "khususiya.html",
       sekme: "الصفحة غير موجودة", ust: "الصفحة غير موجودة", baslik: "هذه الصفحة ليست هنا.",
-      cumle: "ربما نُقلت إلى مكان آخر، أو في العنوان خطأ. خذ نفَسًا وتابع من الصفحة الرئيسية.",
+      cumle: "ربما نُقلت إلى مكان آخر، أو في العنوان خطأ. خذ نفَسًا عميقًا وتابع من الصفحة الرئيسية.",
       don: "العودة إلى الرئيسية", oneri: "هل كنت تبحث عن هذا؟",
       sik: "صفحات يكثر زيارتها",
       ad_rehber: "الدليل", ad_destek: "الدعم", ad_gizlilik: "الخصوصية", ad_indir: "نزّل التطبيق" },
@@ -257,13 +256,13 @@ main { display: flex; flex-direction: column; align-items: center; text-align: c
       ad_rehber: "指南", ad_destek: "支持", ad_gizlilik: "隐私", ad_indir: "下载应用" },
     ru: { kod: "ru", kok: "/ru/", rehber: "rukovodstvo/", destek: "podderzhka.html", gizlilik: "konfidencialnost.html",
       sekme: "Страница не найдена", ust: "СТРАНИЦА НЕ НАЙДЕНА", baslik: "Этой страницы здесь нет.",
-      cumle: "Возможно, она переехала или в адресе опечатка. Сделай вдох и продолжи с главной.",
+      cumle: "Возможно, она переехала или в адресе опечатка. Сделай глубокий вдох и продолжи с главной.",
       don: "На главную", oneri: "Может, тебе нужно это?",
       sik: "Часто ищут",
       ad_rehber: "Руководство", ad_destek: "Поддержка", ad_gizlilik: "Конфиденциальность", ad_indir: "Скачать приложение" },
     ja: { kod: "ja", kok: "/ja/", rehber: "gaido/", destek: "sapoto.html", gizlilik: "puraibashi.html",
       sekme: "ページが見つかりません", ust: "ページが見つかりません", baslik: "このページはここにはありません。",
-      cumle: "移動したか、アドレスが間違っているのかもしれません。ひと呼吸おいて、ホームからどうぞ。",
+      cumle: "移動したか、アドレスが間違っているのかもしれません。深呼吸をして、ホームからどうぞ。",
       don: "ホームに戻る", oneri: "お探しのページはこちらですか？",
       sik: "よく見られているページ",
       ad_rehber: "ガイド", ad_destek: "サポート", ad_gizlilik: "プライバシー", ad_indir: "アプリをダウンロード" },
@@ -275,7 +274,7 @@ main { display: flex; flex-direction: column; align-items: center; text-align: c
       ad_rehber: "Guia", ad_destek: "Suporte", ad_gizlilik: "Privacidade", ad_indir: "Baixar o app" },
     id: { kod: "id", kok: "/id/", rehber: "panduan/", destek: "bantuan.html", gizlilik: "privasi.html",
       sekme: "Halaman tidak ditemukan", ust: "HALAMAN TIDAK DITEMUKAN", baslik: "Halaman ini tidak ada di sini.",
-      cumle: "Mungkin sudah dipindahkan, atau ada salah ketik di alamatnya. Tarik napas dulu, lalu lanjut dari beranda.",
+      cumle: "Mungkin sudah dipindahkan, atau ada salah ketik di alamatnya. Tarik napas dalam-dalam, lalu lanjut dari beranda.",
       don: "Kembali ke beranda", oneri: "Apakah ini yang kamu cari?",
       sik: "Sering dikunjungi",
       ad_rehber: "Panduan", ad_destek: "Bantuan", ad_gizlilik: "Privasi", ad_indir: "Unduh aplikasi" }
@@ -397,6 +396,15 @@ main { display: flex; flex-direction: column; align-items: center; text-align: c
       var ilk = adaylar[0];
       oneriler = adaylar.filter(function (a) { return a.dil === ilk.dil && a.puan >= ilk.puan - .15; }).slice(0, 3);
     }
+  }
+  var YEDEK = {"tr": "nefes-egzersizi-nasil-yapilir", "en": "how-to-do-a-breathing-exercise", "de": "atemuebung-machen", "fr": "comment-faire-un-exercice-de-respiration", "es": "como-hacer-un-ejercicio-de-respiracion", "it": "come-fare-un-esercizio-di-respirazione", "ar": "kayfa-tumaris-tamrin-tanaffus", "zh": "zenme-zuo-huxi-lianxi", "ru": "kak-delat-dyhatelnoe-uprazhnenie", "ja": "kokyu-ekusasaizu-no-yarikata", "pt": "como-fazer-um-exercicio-de-respiracao", "id": "cara-melakukan-latihan-pernapasan"};
+  var YEDEK_BASLIK = {"tr": "Belki şu işine yarar", "en": "This might help", "de": "Vielleicht hilft dir das", "fr": "Ceci pourrait t’aider", "es": "Quizá te sirva esto", "it": "Forse ti è utile questo", "ar": "قد يفيدك هذا", "zh": "也许这个对你有用", "ru": "Возможно, тебе пригодится это", "ja": "こちらもどうぞ", "pt": "Talvez isto ajude", "id": "Mungkin ini membantu"};
+  if (!oneriler.length && DIZIN[dil] && YEDEK[dil]) {
+    DIZIN[dil].split(";").forEach(function (k) {
+      var ay = k.indexOf("|");
+      if (k.slice(0, ay) === YEDEK[dil]) oneriler.push({ dil: dil, adres: METIN[dil].kok + METIN[dil].rehber + YEDEK[dil] + ".html", baslik: k.slice(ay + 1) });
+    });
+    if (oneriler.length) document.getElementById("oneri-baslik").textContent = YEDEK_BASLIK[dil];
   }
   if (oneriler.length) {
     var ul = document.getElementById("oneri-liste");
