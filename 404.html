@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sayfa bulunamadı — Soluklan</title>
+<meta name="theme-color" content="#080F1E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M46 26C30 27 18 46 24 68C40 70 50 54 46 26Z' fill='%231B6FB3'/%3E%3Cpath d='M54 26C70 27 82 46 76 68C60 70 50 54 54 26Z' fill='%2318C1AE'/%3E%3Cpath d='M50 14V72' stroke='%230F1E33' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<!--
+  soluklan.app — "sayfa bulunamadı" sayfası.
+  GitHub Pages bütün siteye bu tek dosyayı sunar, adres çubuğundaki adres değişmez.
+  Bu yüzden tek dosya: CSS, logo ve simge içinde, dışarıya ya da sitenin başka dosyasına istek yok.
+  Renkler site/assets/soluklan.css'teki belirteçlerle aynı. Kişisel veri toplanmaz, sayaç yok.
+-->
+<style>
+:root {
+  color-scheme: light dark;
+  --ink: #0F1E33; --ink-2: #46586F; --ink-3: #7488A0;
+  --bg: #FFFFFF; --bg-2: #F3F7FB; --card: #FFFFFF;
+  --line: rgba(15,30,51,.10); --line-soft: rgba(15,30,51,.06);
+  --breath: #1B6FB3; --breath-2: #2A9BD6; --glow: #0E9E90;
+  --shadow: 0 1px 2px rgba(15,30,51,.04), 0 8px 24px rgba(15,30,51,.06);
+  --gradient: linear-gradient(135deg, var(--breath) 0%, var(--breath-2) 45%, var(--glow) 100%);
+  --display: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --step: clamp(1rem, .8rem + .6vw, 1.125rem);
+  --gutter: clamp(1rem, 5vw, 2.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #E9F1F9; --ink-2: #A0B3C8; --ink-3: #7C90A8;
+    --bg: #080F1E; --bg-2: #0D1728; --card: #101C2F;
+    --line: rgba(255,255,255,.10); --line-soft: rgba(255,255,255,.06);
+    --breath: #4FB0E8; --breath-2: #6EC2F0; --glow: #00E5CC;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #E9F1F9; --ink-2: #A0B3C8; --ink-3: #7C90A8;
+  --bg: #080F1E; --bg-2: #0D1728; --card: #101C2F;
+  --line: rgba(255,255,255,.10); --line-soft: rgba(255,255,255,.06);
+  --breath: #4FB0E8; --breath-2: #6EC2F0; --glow: #00E5CC;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.35);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  background: var(--bg); color: var(--ink);
+  font: var(--step)/1.6 var(--body);
+  overflow-x: hidden; position: relative; isolation: isolate;
+}
+/* Ana sayfanın girişindeki yumuşak nane ışığı */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle 36rem at 100% 0, color-mix(in srgb, var(--glow) 13%, transparent), transparent 62%);
+}
+a { color: var(--breath); text-underline-offset: .18em; }
+a:hover { color: var(--glow); }
+:focus-visible { outline: 2px solid var(--breath); outline-offset: 3px; border-radius: 6px; }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; margin: 0; }
+
+/* --- Üst: logo --- */
+header { position: relative; }
+header::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px; background: var(--gradient); opacity: .9; }
+.ust { width: min(100% - var(--gutter) * 2, 74rem); margin-inline: auto; display: flex; align-items: center; min-height: 4.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: inherit; font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: -.01em; }
+.brand:hover { color: inherit; }
+.brand svg { width: 2.2rem; height: 2.2rem; display: block; }
+.brand .stem { stroke: var(--ink); }
+
+main { flex: 1; width: min(100% - var(--gutter) * 2, 74rem); margin-inline: auto; padding-block: clamp(1.5rem, 6vw, 4rem) clamp(3rem, 8vw, 5rem); }
+
+.eyebrow {
+  font-family: var(--display); font-size: .78rem; font-weight: 650; letter-spacing: .12em;
+  margin: 0 0 .9rem; display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.eyebrow::after { content: ""; width: 2.25rem; height: 2px; border-radius: 2px; background: var(--gradient); opacity: .55; }
+:lang(ar) .eyebrow, :lang(zh-Hans) .eyebrow, :lang(ja) .eyebrow { letter-spacing: 0; font-size: .85rem; }
+h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.25rem); margin-bottom: .45em; }
+.lede { font-size: clamp(1.05rem, 1rem + .45vw, 1.3rem); color: var(--ink-2); line-height: 1.55; text-wrap: pretty; margin: 0; max-width: 34ch; }
+:lang(zh-Hans) .lede, :lang(ja) .lede { max-width: 24em; }
+:lang(ja) h1, :lang(ja) .lede { word-break: auto-phrase; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  margin-top: 1.9rem; padding: .75rem 1.4rem; border-radius: 999px; text-decoration: none;
+  font-family: var(--display); font-weight: 600; font-size: 1rem;
+  background: var(--gradient); color: #fff;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--breath) 30%, transparent);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 10px 28px color-mix(in srgb, var(--breath) 38%, transparent); }
+
+.sik h2 { font-size: .9rem; font-weight: 600; letter-spacing: 0; color: var(--ink-3); margin: 0 0 .8rem; }
+.sik ul { list-style: none; margin: 0; padding: 0; }
+
+/* --- Hareket: 11 sn = 5,5 al + 5,5 ver, sitenin halkasıyla aynı ritim --- */
+@keyframes nefes { 0%, 100% { transform: scale(.86); } 50% { transform: scale(1.06); } }
+
+/* --- Nefes alan halka, ortada --- */
+.ust { justify-content: center; }
+main { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lede { margin-inline: auto; }
+.eyebrow::before { content: ""; width: 2.25rem; height: 2px; border-radius: 2px; background: var(--gradient); opacity: .55; }
+.halka { position: relative; width: min(52vw, 11.5rem); aspect-ratio: 1; display: grid; place-items: center; margin-bottom: 2rem; }
+.halka i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--line); animation: nefes 11s ease-in-out infinite; }
+.halka i:nth-child(2) { inset: 12%; border-color: color-mix(in srgb, var(--breath) 45%, transparent); animation-delay: -.6s; }
+.halka i:nth-child(3) { inset: 24%; border-color: color-mix(in srgb, var(--glow) 55%, transparent); animation-delay: -1.2s; }
+.halka b {
+  position: relative; width: 34%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--breath-2), var(--breath) 55%, color-mix(in srgb, var(--breath) 60%, #000) 100%);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--glow) 35%, transparent);
+  animation: nefes 11s ease-in-out infinite;
+}
+.oneri { margin-top: 2.5rem; width: min(100%, 28rem); }
+.oneri[hidden] { display: none; }
+.oneri h2 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0; color: var(--ink-2); margin: 0 0 .85rem; }
+.oneri ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.oneri a {
+  display: block; padding: .85rem 1.1rem; border-radius: 16px; background: var(--card);
+  border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); text-decoration: none;
+  font-family: var(--display); font-weight: 600; line-height: 1.35; text-wrap: balance;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.oneri a:hover { color: var(--ink); border-color: var(--breath); transform: translateY(-2px); }
+.oneri:not([hidden]) + .sik { margin-top: 2.25rem; }
+.sik { margin-top: 2.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line-soft); width: min(100%, 36rem); }
+.sik ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
+.sik a {
+  display: inline-flex; align-items: center; padding: .5rem 1rem; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .95rem;
+  transition: border-color .15s ease;
+}
+.sik a:hover { border-color: var(--breath); }
+
+@media (prefers-reduced-motion: reduce) {
+  .halka i, .halka b { animation: none; }
+  .btn, .sik a, .oneri a { transition: none; }
+  .btn:hover, .oneri a:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="ust">
+    <a class="brand" href="/" data-href="ana">
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gl" x1="20" y1="80" x2="80" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#1B6FB3"/><stop offset="1" stop-color="#2A9BD6"/></linearGradient>
+          <linearGradient id="gm" x1="20" y1="80" x2="80" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#18C1AE"/><stop offset="1" stop-color="#5FC6EE"/></linearGradient>
+        </defs>
+        <path d="M46 26 C30 27 18 46 24 68 C40 70 50 54 46 26Z" fill="url(#gl)"/>
+        <path d="M54 26 C70 27 82 46 76 68 C60 70 50 54 54 26Z" fill="url(#gm)"/>
+        <path class="stem" d="M50 14 V72" stroke-width="3" stroke-linecap="round" stroke-opacity=".85"/>
+      </svg>
+      Soluklan
+    </a>
+  </div>
+</header>
+<main>
+  <div class="halka" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <div class="metin">
+    <p class="eyebrow" data-m="ust">SAYFA BULUNAMADI</p>
+    <h1 data-m="baslik">Bu sayfa burada değil.</h1>
+    <p class="lede" data-m="cumle">Taşınmış ya da adresi yanlış yazılmış olabilir. Bir nefes al, ana sayfadan devam et.</p>
+    <a class="btn" href="/" data-href="ana" data-m="don">Ana sayfaya dön</a>
+  </div>
+  <nav class="oneri" aria-labelledby="oneri-baslik" hidden>
+    <h2 id="oneri-baslik" data-m="oneri">Bunu mu arıyordun?</h2>
+    <ul id="oneri-liste"></ul>
+  </nav>
+  <nav class="sik" aria-labelledby="sik-baslik">
+    <h2 id="sik-baslik" data-m="sik">Sık bakılanlar</h2>
+    <ul>
+      <li><a href="/rehber/" data-href="rehber"><span data-m="rehber">Rehber</span></a></li>
+      <li><a href="/destek.html" data-href="destek"><span data-m="destek">Destek</span></a></li>
+      <li><a href="/gizlilik.html" data-href="gizlilik"><span data-m="gizlilik">Gizlilik</span></a></li>
+      <li><a href="/indir/" data-href="indir"><span data-m="indir">Uygulamayı indir</span></a></li>
+    </ul>
+  </nav>
+</main>
+<script>
+(function () {
+  // --- Eski adresler ---------------------------------------------------------------
+  // Bilinen eski ya da yanlış adres → doğru sayfa. Büyük küçük harf, sondaki "/" ve ".html" önemsiz.
+  // Tablo bilerek boş: hangi adresin nereye gideceği ayrı karar. Örnek satır:
+  //   "/hesap-sil": "/destek.html",
+  var ESKI_ADRESLER = {
+  };
+
+  function sade(yol) {
+    try { yol = decodeURIComponent(yol); } catch (e) {}
+    yol = yol.toLowerCase().replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/\/+$/, "");
+    return yol || "/";
+  }
+  var simdiki = sade(location.pathname);
+  for (var eski in ESKI_ADRESLER) {
+    if (!Object.prototype.hasOwnProperty.call(ESKI_ADRESLER, eski) || sade(eski) !== simdiki) continue;
+    var hedef = ESKI_ADRESLER[eski];
+    if (sade(hedef.split("#")[0]) !== simdiki) { location.replace(hedef); return; }
+  }
+
+  // --- Metinler ----------------------------------------------------------------------
+  var METIN = {
+    tr: { kod: "tr", kok: "/", rehber: "rehber/", destek: "destek.html", gizlilik: "gizlilik.html",
+      sekme: "Sayfa bulunamadı", ust: "SAYFA BULUNAMADI", baslik: "Bu sayfa burada değil.",
+      cumle: "Taşınmış ya da adresi yanlış yazılmış olabilir. Bir nefes al, ana sayfadan devam et.",
+      don: "Ana sayfaya dön", oneri: "Bunu mu arıyordun?",
+      sik: "Sık bakılanlar",
+      ad_rehber: "Rehber", ad_destek: "Destek", ad_gizlilik: "Gizlilik", ad_indir: "Uygulamayı indir" },
+    en: { kod: "en", kok: "/en/", rehber: "guide/", destek: "support.html", gizlilik: "privacy.html",
+      sekme: "Page not found", ust: "PAGE NOT FOUND", baslik: "This page isn’t here.",
+      cumle: "It may have moved, or there’s a typo in the address. Take a breath and carry on from the home page.",
+      don: "Back to home", oneri: "Were you looking for this?",
+      sik: "Popular pages",
+      ad_rehber: "Guide", ad_destek: "Support", ad_gizlilik: "Privacy", ad_indir: "Get the app" },
+    de: { kod: "de", kok: "/de/", rehber: "ratgeber/", destek: "hilfe.html", gizlilik: "datenschutz.html",
+      sekme: "Seite nicht gefunden", ust: "SEITE NICHT GEFUNDEN", baslik: "Diese Seite gibt es hier nicht.",
+      cumle: "Vielleicht ist sie umgezogen, oder in der Adresse steckt ein Tippfehler. Atme einmal durch und mach auf der Startseite weiter.",
+      don: "Zur Startseite", oneri: "Hast du das gesucht?",
+      sik: "Häufig gesucht",
+      ad_rehber: "Ratgeber", ad_destek: "Hilfe", ad_gizlilik: "Datenschutz", ad_indir: "App laden" },
+    fr: { kod: "fr", kok: "/fr/", rehber: "guide/", destek: "aide.html", gizlilik: "confidentialite.html",
+      sekme: "Page introuvable", ust: "PAGE INTROUVABLE", baslik: "Cette page n’est pas ici.",
+      cumle: "Elle a peut-être changé d’adresse, ou il y a une faute de frappe. Respire un coup et repars de l’accueil.",
+      don: "Retour à l’accueil", oneri: "Tu cherchais ceci ?",
+      sik: "Pages les plus consultées",
+      ad_rehber: "Guide", ad_destek: "Aide", ad_gizlilik: "Confidentialité", ad_indir: "Télécharger l’app" },
+    es: { kod: "es", kok: "/es/", rehber: "guia/", destek: "ayuda.html", gizlilik: "privacidad.html",
+      sekme: "Página no encontrada", ust: "PÁGINA NO ENCONTRADA", baslik: "Esta página no está aquí.",
+      cumle: "Puede que se haya movido o que la dirección tenga una errata. Respira hondo y sigue desde el inicio.",
+      don: "Volver al inicio", oneri: "¿Buscabas esto?",
+      sik: "Lo más visitado",
+      ad_rehber: "Guía", ad_destek: "Ayuda", ad_gizlilik: "Privacidad", ad_indir: "Descargar la app" },
+    it: { kod: "it", kok: "/it/", rehber: "guida/", destek: "assistenza.html", gizlilik: "privacy.html",
+      sekme: "Pagina non trovata", ust: "PAGINA NON TROVATA", baslik: "Questa pagina non è qui.",
+      cumle: "Forse è stata spostata, o c’è un errore nell’indirizzo. Fai un bel respiro e riparti dalla home.",
+      don: "Torna alla home", oneri: "Cercavi questo?",
+      sik: "Le pagine più visitate",
+      ad_rehber: "Guida", ad_destek: "Assistenza", ad_gizlilik: "Privacy", ad_indir: "Scarica l’app" },
+    ar: { kod: "ar", yon: "rtl", kok: "/ar/", rehber: "dalil/", destek: "dam.html", gizlilik: "khususiya.html",
+      sekme: "الصفحة غير موجودة", ust: "الصفحة غير موجودة", baslik: "هذه الصفحة ليست هنا.",
+      cumle: "ربما نُقلت إلى مكان آخر، أو في العنوان خطأ. خذ نفَسًا وتابع من الصفحة الرئيسية.",
+      don: "العودة إلى الرئيسية", oneri: "هل كنت تبحث عن هذا؟",
+      sik: "صفحات يكثر زيارتها",
+      ad_rehber: "الدليل", ad_destek: "الدعم", ad_gizlilik: "الخصوصية", ad_indir: "نزّل التطبيق" },
+    zh: { kod: "zh-Hans", kok: "/zh/", rehber: "zhinan/", destek: "zhichi.html", gizlilik: "yinsi.html",
+      sekme: "页面未找到", ust: "页面未找到", baslik: "这个页面不在这里。",
+      cumle: "它可能已经搬走了，或者网址里有错字。先深呼吸一下，再从首页继续。",
+      don: "返回首页", oneri: "你是在找这个吗？",
+      sik: "常用页面",
+      ad_rehber: "指南", ad_destek: "支持", ad_gizlilik: "隐私", ad_indir: "下载应用" },
+    ru: { kod: "ru", kok: "/ru/", rehber: "rukovodstvo/", destek: "podderzhka.html", gizlilik: "konfidencialnost.html",
+      sekme: "Страница не найдена", ust: "СТРАНИЦА НЕ НАЙДЕНА", baslik: "Этой страницы здесь нет.",
+      cumle: "Возможно, она переехала или в адресе опечатка. Сделай вдох и продолжи с главной.",
+      don: "На главную", oneri: "Может, тебе нужно это?",
+      sik: "Часто ищут",
+      ad_rehber: "Руководство", ad_destek: "Поддержка", ad_gizlilik: "Конфиденциальность", ad_indir: "Скачать приложение" },
+    ja: { kod: "ja", kok: "/ja/", rehber: "gaido/", destek: "sapoto.html", gizlilik: "puraibashi.html",
+      sekme: "ページが見つかりません", ust: "ページが見つかりません", baslik: "このページはここにはありません。",
+      cumle: "移動したか、アドレスが間違っているのかもしれません。ひと呼吸おいて、ホームからどうぞ。",
+      don: "ホームに戻る", oneri: "お探しのページはこちらですか？",
+      sik: "よく見られているページ",
+      ad_rehber: "ガイド", ad_destek: "サポート", ad_gizlilik: "プライバシー", ad_indir: "アプリをダウンロード" },
+    pt: { kod: "pt-BR", kok: "/pt/", rehber: "guia/", destek: "suporte.html", gizlilik: "privacidade.html",
+      sekme: "Página não encontrada", ust: "PÁGINA NÃO ENCONTRADA", baslik: "Esta página não está aqui.",
+      cumle: "Ela pode ter mudado de endereço, ou há um erro de digitação. Respire fundo e continue pela página inicial.",
+      don: "Voltar ao início", oneri: "Era isto que você procurava?",
+      sik: "Páginas mais visitadas",
+      ad_rehber: "Guia", ad_destek: "Suporte", ad_gizlilik: "Privacidade", ad_indir: "Baixar o app" },
+    id: { kod: "id", kok: "/id/", rehber: "panduan/", destek: "bantuan.html", gizlilik: "privasi.html",
+      sekme: "Halaman tidak ditemukan", ust: "HALAMAN TIDAK DITEMUKAN", baslik: "Halaman ini tidak ada di sini.",
+      cumle: "Mungkin sudah dipindahkan, atau ada salah ketik di alamatnya. Tarik napas dulu, lalu lanjut dari beranda.",
+      don: "Kembali ke beranda", oneri: "Apakah ini yang kamu cari?",
+      sik: "Sering dikunjungi",
+      ad_rehber: "Panduan", ad_destek: "Bantuan", ad_gizlilik: "Privasi", ad_indir: "Unduh aplikasi" }
+  };
+  window.SOLUKLAN_404 = METIN;
+
+  // --- Sayfa dizini ------------------------------------------------------------------
+  // Dile göre "yol|başlık;…". Elle düzenlenmez, sayfa_dizini.py sitenin arama.json
+  // dosyalarından yeniden yazar. Dış istek yok.
+  // DIZIN:BAS
+  var DIZIN = {
+    tr: "/rehber/index|Rehber;/gizlilik|Gizlilik;/erisilebilirlik|Erişilebilirlik;/yenilikler|Yenilikler;/destek|Destek;28-gunluk-ari-nefesi|28 Günlük Arı Nefesi;28-gunluk-ic-cekis|28 Günlük İç Çekiş;4-haftalik-kutu-nefes|4 Haftalık Kutu Nefes;aliskanlik-kurmak|Alışkanlık kurmak: ilk otuz gün;arayuz-kademeleri|Arayüzü sadeleştirmek ya da açmak;ari-nefesi|Arı Nefesi;buzuk-dudak|Büzük Dudak Nefesi;derin-ve-yavas|Derin ve Yavaş;diyafram-nefesi|Diyafram nefesi nedir;donusumlu-burun|Dönüşümlü Burun Nefesi;dort-yedi-sekiz|4-7-8 Nefesi;enerji-nefesi|Enerji Nefesi;esikler-nasil-olculuyor|Eşikler gerçek kayıtlarla nasıl ölçülüyor;fizyolojik-ic-cekis|Fizyolojik İç Çekiş;hangi-teknik-ne-zaman|Hangi teknik ne zaman;hatirlaticilar|Hatırlatıcılar ve bildirimler;ilk-seansin|İlk seansın: baştan sona;kaniti-nasil-okuyoruz|Kanıtı nasıl okuyoruz;kapalabhati|Kapalabhati;kaygili-bir-anda-nefes|Kaygılı bir anda nefes;kendi-temponu-bul|Kendi Temponu Bul;kendi-temponu-bulmak|Kendi temponu bulmak;kilitli-teknikleri-acmak|Kilitli teknikleri açmak;koherent-nefes|Koherent Nefes;kutu-nefes|Kutu Nefes;mikrofon-nasil-dinliyor|Mikrofon nefesi nasıl duyuyor;nefes-egzersizi-kac-dakika|Nefes egzersizi kaç dakika olmalı;nefes-egzersizi-nasil-yapilir|Nefes egzersizi nasıl yapılır;nefes-egzersizi-ne-ise-yarar|Nefes egzersizi ne işe yarar;nefes-temeli|Nefes Temeli;nefes-terimleri-sozlugu|Nefes terimleri sözlüğü;nefesin-duyulmuyorsa|Nefesin duyulmuyorsa;okyanus-nefesi|Okyanus Nefesi;onemli-gun-hazirligi|Önemli Gün Hazırlığı;ortak-seans|Ortak seans;ozetler-ve-basarimlar|Geçmiş, özetler ve başarımlar;paylasilan-veriyle-ne-yapiyoruz|Paylaştığın veriyle ne yapıyoruz;paylasma-kartlari|Paylaşma kartları;pil-tasarrufu|Pil tasarrufu;program-kurmak|Program kurmak ve sürdürmek;puan-nasil-hesaplaniyor|Bir seans nasıl puanlanıyor;raporu-okumak|Seans raporunu okumak;sana-ne-onerildigi|Sana ne önerildiği neye bağlı;seans-ekrani|Seans ekranında ne var;seri-ve-kilometre-taslari|Seri, kilometre taşları ve takvim;serinleten-nefes|Serinleten Nefes;ses-temalari|Ses temaları;soluklan-apple-watchta|Soluklan Apple Watch'ta;soluklan-iphone-duoda|Soluklan iPhone Duo'da;soluklan-tablette|Soluklan tablette;soluklan-telefonda|Soluklan telefonda;tek-burun-nefesleri|Sol Burun ve Sağ Burun Nefesi;teknik-ve-sure-secmek|Teknik ve süre seçmek;uc-adimda-denge|Üç Adımda Denge;ucgen-nefes|Üçgen Nefes;ucuncu-taraf-yok|Uygulamada üçüncü taraf yok;uygulamada-gezinmek|Uygulamada gezinmek;uygulamadan-en-cok-verimi-almak|Uygulamadan en çok verimi almak;uyku-oncesi-rutini|Uyku Öncesi Rutini;uyumadan-once-nefes|Uyumadan önce nefes egzersizi;uzun-nefes|Uzun Nefes;uzun-seanslar|Uzun seanslar;uzun-veris|Uzun Veriş;verilerini-yonetmek|Verilerini yönetmek;widget-ve-canli-etkinlik|Widget ve Canlı Etkinlik;zemin-ve-mevsimler|Zemin, mevsimler ve günün saati",
+    en: "/guide/index|Guide;/privacy|Privacy;/accessibility|Accessibility;/whats-new|What’s new;/support|Support;28-day-humming-bee|28-Day Humming Bee;28-day-sighing|28-Day Sighing;4-week-box-breathing|4-Week Box Breathing;alternate-nostril-breathing|Alternate Nostril Breathing;backgrounds-and-seasons|Backgrounds, seasons and the time of day;balance-in-three-steps|Balance in Three Steps;battery-saving|Battery saving;bedtime-routine|Bedtime Routine;big-day-prep|Big Day Prep;box-breathing|Box Breathing;breath-not-heard|If your breath isn't being heard;breathing-basics|Breathing Basics;breathing-before-sleep|Breathing before sleep;breathing-glossary|Breathing glossary;breathing-in-an-anxious-moment|Breathing in an anxious moment;building-the-habit|Building the habit: the first thirty days;coherent-breathing|Coherent Breathing;cooling-breath|Cooling Breath;deep-and-slow|Deep and Slow;diaphragmatic-breathing|What diaphragmatic breathing is;energizing-breath|The Energizing Breath;extended-exhale|Extended Exhale;find-your-own-pace|Find Your Own Pace;finding-your-pace|Finding your own pace;four-seven-eight|4-7-8 Breathing;getting-around-the-app|Getting around the app;getting-the-most-out-of-it|Getting the most out of the app;history-summaries-achievements|History, summaries and achievements;how-long-should-a-breathing-exercise-be|How long should a breathing exercise be;how-scoring-works|How a session is scored;how-suggestions-work|What your suggestions depend on;how-the-microphone-listens|How the microphone hears your breath;how-to-do-a-breathing-exercise|How to do a breathing exercise;how-we-read-the-evidence|How we read the evidence;humming-bee-breath|Humming Bee Breath;interface-levels|Making the interface simpler or fuller;kapalabhati|Kapalabhati;long-breath|Long Breath;long-sessions|Long sessions;managing-your-data|Managing your data;measuring-the-thresholds|How the thresholds are measured against real recordings;no-third-party-code|There is no third-party code in the app;ocean-breath|Ocean Breath;physiological-sigh|The Physiological Sigh;pursed-lip-breathing|Pursed Lip Breathing;reading-the-report|Reading your session report;reminders-and-notifications|Reminders and notifications;setting-up-a-program|Setting up a program and keeping it;share-cards|Share cards;shared-session|Shared session;single-nostril-breathing|Left Nostril and Right Nostril Breathing;soluklan-on-a-tablet|Soluklan on a tablet;soluklan-on-apple-watch|Soluklan on Apple Watch;soluklan-on-iphone-duo|Soluklan on iPhone Duo;soluklan-on-your-phone|Soluklan on your phone;sound-themes|Sound themes;streak-and-milestones|Streak, milestones and the calendar;technique-and-length|Choosing a technique and a length;the-session-screen|What's on the session screen;triangle-breathing|Triangle Breathing;unlocking-techniques|Unlocking techniques;what-breathing-exercises-are-good-for|What breathing exercises are good for;what-we-do-with-shared-data|What we do with the data you share;which-technique-when|Which technique, and when;widgets-and-live-activity|Widgets and Live Activity;your-first-session|Your first session, start to finish",
+    de: "/ratgeber/index|Ratgeber;/datenschutz|Datenschutz;/barrierefreiheit|Barrierefreiheit;/neuigkeiten|Neuigkeiten;/hilfe|Hilfe;28-tage-bienenatem|28 Tage Bienenatem;28-tage-seufzer|28 Tage Seufzer;4-wochen-box-atmung|4 Wochen Box-Atmung;abendroutine-vor-dem-schlafen|Abendroutine vor dem Schlafen;akku-sparen|Akku sparen;atem-glossar|Atem-Glossar;atem-grundlagen|Atem-Grundlagen;atem-wird-nicht-gehoert|Wenn dein Atem nicht gehört wird;atemuebung-machen|Wie man eine Atemübung macht;atemuebung-vor-dem-schlafen|Atemübung vor dem Schlafen;atmen-in-einem-angstmoment|Atmen in einem Angstmoment;balance-in-drei-schritten|Balance in drei Schritten;bienenatem|Bienenatem;box-atmung|Box-Atmung;dein-eigenes-tempo-finden|Dein eigenes Tempo finden;deine-daten-verwalten|Deine Daten verwalten;deine-erste-sitzung|Deine erste Sitzung, von Anfang bis Ende;den-bericht-lesen|Deinen Sitzungsbericht lesen;der-sitzungsbildschirm|Was auf dem Sitzungsbildschirm steht;die-gewohnheit-aufbauen|Die Gewohnheit aufbauen: die ersten dreißig Tage;dreiecksatmung|Dreiecksatmung;ein-programm-einrichten|Ein Programm einrichten und dranbleiben;einzelne-nasenlochatmung|Linke und rechte Nasenlochatmung;energieatem|Der Energieatem;erinnerungen-und-mitteilungen|Erinnerungen und Mitteilungen;finde-dein-eigenes-tempo|Finde dein eigenes Tempo;gemeinsame-sitzung|Gemeinsame Sitzung;hintergruende-und-jahreszeiten|Hintergründe, Jahreszeiten und Tageszeit;kapalabhati|Kapalabhati;karten-zum-teilen|Karten zum Teilen;kein-fremder-code|In der App steckt kein fremder Code;klangthemen|Klangthemen;kohaerente-atmung|Kohärente Atmung;kuehlender-atem|Kühlender Atem;lange-sitzungen|Lange Sitzungen;langer-atem|Langer Atem;langer-ausatem|Langer Ausatem;lippenbremse|Lippenbremse;mehr-aus-der-app-herausholen|Mehr aus der App herausholen;oberflaechen-stufen|Die Oberfläche schlichter oder voller machen;ozeanatem|Ozeanatem;physiologischer-seufzer|Der Physiologische Seufzer;serie-und-meilensteine|Serie, Meilensteine und der Kalender;sich-in-der-app-zurechtfinden|Sich in der App zurechtfinden;soluklan-auf-dem-iphone-duo|Soluklan auf dem iPhone Duo;soluklan-auf-dem-tablet|Soluklan auf dem Tablet;soluklan-auf-dem-telefon|Soluklan auf dem Telefon;soluklan-auf-der-apple-watch|Soluklan auf der Apple Watch;technik-und-dauer-waehlen|Technik und Dauer wählen;techniken-freischalten|Techniken freischalten;tief-und-langsam|Tief und Langsam;verlauf-uebersichten-erfolge|Verlauf, Übersichten und Erfolge;vier-sieben-acht|4-7-8-Atmung;vorbereitung-auf-den-grossen-tag|Vorbereitung auf den großen Tag;was-atemuebungen-bringen|Was Atemübungen bringen;was-wir-mit-geteilten-daten-machen|Was wir mit den geteilten Daten machen;wechselatmung|Wechselatmung;welche-technik-wann|Welche Technik, und wann;widgets-und-live-aktivitaet|Widgets und Live-Aktivität;wie-bewertet-wird|Wie eine Sitzung bewertet wird;wie-das-mikrofon-hoert|Wie das Mikrofon deinen Atem hört;wie-die-schwellen-gemessen-werden|Wie die Schwellen an echten Aufnahmen gemessen werden;wie-lang-soll-eine-atemuebung-sein|Wie lang sollte eine Atemübung sein;wie-wir-die-studienlage-lesen|Wie wir die Studienlage lesen;wovon-vorschlaege-abhaengen|Wovon deine Vorschläge abhängen;zwerchfellatmung|Was Zwerchfellatmung ist",
+    fr: "/guide/index|Guide;/confidentialite|Confidentialité;/accessibilite|Accessibilité;/nouveautes|Nouveautés;/aide|Aide;4-semaines-de-respiration-carree|4 semaines de respiration carrée;a-quoi-servent-les-exercices-de-respiration|À quoi servent les exercices de respiration;aucun-code-tiers|Il n’y a aucun code tiers dans l’app;cartes-de-partage|Les cartes de partage;ce-que-nous-faisons-des-donnees-partagees|Ce que nous faisons des données que tu partages;combien-de-temps-doit-durer-un-exercice|Combien de temps doit durer un exercice de respiration;comment-faire-un-exercice-de-respiration|Comment faire un exercice de respiration;comment-le-micro-ecoute|Comment le micro entend ton souffle;comment-le-score-est-calcule|Comment une séance est notée;comment-les-suggestions-marchent|De quoi dépendent tes suggestions;comment-nous-lisons-les-preuves|Comment nous lisons les preuves;debloquer-les-techniques|Débloquer les techniques;economie-de-batterie|Économie de batterie;expiration-allongee|Expiration allongée;fonds-et-saisons|Fonds, saisons et moment de la journée;gerer-tes-donnees|Gérer tes données;glossaire-de-la-respiration|Glossaire de la respiration;historique-bilans-et-succes|Historique, bilans et succès;installer-lhabitude|Installer l’habitude : les trente premiers jours;kapalabhati|Kapalabhati;lecran-de-seance|Ce qu’il y a sur l’écran de séance;lequilibre-en-trois-etapes|L’équilibre en trois étapes;les-bases-du-souffle|Les bases du souffle;levres-pincees|Respiration à lèvres pincées;lire-le-rapport|Lire le rapport de ta séance;mesurer-les-seuils|Comment les seuils sont mesurés sur des enregistrements réels;mettre-en-place-un-programme|Mettre en place un programme et le tenir;niveaux-dinterface|Rendre l’interface plus simple ou plus fournie;preparer-un-grand-jour|Préparer un grand jour;profond-et-lent|Profond et lent;quatre-sept-huit|Respiration 4-7-8;quelle-technique-et-quand|Quelle technique, et quand;rappels-et-notifications|Rappels et notifications;respiration-alternee|Respiration alternée;respiration-avant-de-dormir|Respirer avant de dormir;respiration-carree|Respiration carrée;respiration-coherente|Respiration cohérente;respiration-de-labeille-en-28-jours|Respiration de l’abeille en 28 jours;respiration-diaphragmatique|Qu'est-ce que la respiration diaphragmatique;respiration-par-une-narine|Respiration par la narine gauche et par la narine droite;respiration-triangulaire|Respiration triangulaire;respirer-dans-un-moment-anxieux|Respirer dans un moment anxieux;routine-du-coucher|Routine du coucher;se-reperer-dans-lapp|Se repérer dans l’app;seance-conjointe|Séance conjointe;seances-longues|Les séances longues;serie-et-jalons|Série, jalons et calendrier;si-ton-souffle-nest-pas-entendu|Si ton souffle n’est pas entendu;soluklan-sur-apple-watch|Soluklan sur Apple Watch;soluklan-sur-iphone-duo|Soluklan sur iPhone Duo;soluklan-sur-le-telephone|Soluklan sur le téléphone;soluklan-sur-tablette|Soluklan sur tablette;souffle-de-labeille|Le souffle de l’abeille;souffle-de-locean|Le souffle de l’océan;souffle-energisant|Le souffle énergisant;souffle-long|Souffle long;souffle-rafraichissant|Le souffle rafraîchissant;soupir-en-28-jours|Soupir en 28 jours;soupir-physiologique|Le soupir physiologique;ta-premiere-seance|Ta première séance, du début à la fin;technique-et-duree|Choisir une technique et une durée;themes-sonores|Les thèmes sonores;tirer-le-meilleur-de-lapp|Tirer le meilleur de l’app;trouve-ton-propre-rythme|Trouve ton propre rythme;trouver-ton-rythme|Trouver ton propre rythme;widgets-et-activite-en-direct|Widgets et activité en direct",
+    es: "/guia/index|Guía;/privacidad|Privacidad;/accesibilidad|Accesibilidad;/novedades|Novedades;/ayuda|Ayuda;ahorro-de-bateria|Ahorro de batería;bases-de-la-respiracion|Bases de la respiración;como-escucha-el-microfono|Cómo oye el micrófono tu respiración;como-hacer-un-ejercicio-de-respiracion|Cómo hacer un ejercicio de respiración;como-leemos-las-pruebas|Cómo leemos las pruebas;como-se-calcula-la-puntuacion|Cómo se puntúa una sesión;crear-el-habito|Crear el hábito: los primeros treinta días;cuanto-debe-durar-un-ejercicio-de-respiracion|Cuánto debe durar un ejercicio de respiración;cuatro-siete-ocho|Respiración 4-7-8;de-que-dependen-las-sugerencias|De qué dependen tus sugerencias;desbloquear-tecnicas|Desbloquear técnicas;encontrar-tu-ritmo|Encontrar tu propio ritmo;encuentra-tu-propio-ritmo|Encuentra tu propio ritmo;equilibrio-en-tres-pasos|Equilibrio en tres pasos;espiracion-prolongada|Espiración prolongada;fondos-y-estaciones|Fondos, estaciones y momento del día;gestionar-tus-datos|Gestionar tus datos;glosario-de-la-respiracion|Glosario de la respiración;historial-resumenes-y-logros|Historial, resúmenes y logros;kapalabhati|Kapalabhati;la-pantalla-de-sesion|Qué hay en la pantalla de sesión;labios-fruncidos|Respiración con labios fruncidos;leer-el-informe|Leer el informe de tu sesión;medir-los-umbrales|Cómo se miden los umbrales con grabaciones reales;montar-un-programa|Montar un programa y sostenerlo;moverse-por-la-app|Moverse por la app;niveles-de-interfaz|Hacer la interfaz más simple o más completa;para-que-sirven-los-ejercicios-de-respiracion|Para qué sirven los ejercicios de respiración;preparar-un-dia-importante|Preparar un día importante;profunda-y-lenta|Profunda y lenta;que-hacemos-con-los-datos-compartidos|Qué hacemos con los datos que compartes;que-tecnica-y-cuando|Qué técnica, y cuándo;racha-e-hitos|Racha, hitos y calendario;recordatorios-y-notificaciones|Recordatorios y notificaciones;respiracion-alterna|Respiración alterna;respiracion-antes-de-dormir|Respirar antes de dormir;respiracion-coherente|Respiración coherente;respiracion-cuadrada-en-4-semanas|Respiración cuadrada en 4 semanas;respiracion-cuadrada|Respiración cuadrada;respiracion-de-la-abeja-en-28-dias|Respiración de la abeja en 28 días;respiracion-de-la-abeja|La respiración de la abeja;respiracion-del-oceano|La respiración del océano;respiracion-diafragmatica|Qué es la respiración diafragmática;respiracion-energizante|La respiración energizante;respiracion-larga|Respiración larga;respiracion-por-una-fosa|Respiración por la fosa izquierda y por la fosa derecha;respiracion-refrescante|La respiración refrescante;respiracion-triangular|Respiración triangular;respirar-en-un-momento-de-ansiedad|Respirar en un momento de ansiedad;rutina-antes-de-dormir|Rutina antes de dormir;sacarle-el-maximo-partido|Sacarle el máximo partido a la app;sesion-conjunta|Sesión conjunta;sesiones-largas|Sesiones largas;si-no-se-oye-tu-respiracion|Si no se oye tu respiración;sin-codigo-de-terceros|No hay código de terceros en la app;soluklan-en-el-apple-watch|Soluklan en el Apple Watch;soluklan-en-el-iphone-duo|Soluklan en el iPhone Duo;soluklan-en-el-telefono|Soluklan en el teléfono;soluklan-en-la-tableta|Soluklan en la tableta;suspiro-en-28-dias|Suspiro en 28 días;suspiro-fisiologico|El suspiro fisiológico;tarjetas-para-compartir|Tarjetas para compartir;tecnica-y-duracion|Elegir una técnica y una duración;temas-de-sonido|Temas de sonido;tu-primera-sesion|Tu primera sesión, de principio a fin;widgets-y-actividad-en-vivo|Widgets y actividad en vivo",
+    it: "/guida/index|Guida;/privacy|Privacy;/accessibilita|Accessibilità;/novita|Novità;/assistenza|Assistenza;a-cosa-servono-gli-esercizi-di-respirazione|A cosa servono gli esercizi di respirazione;basi-del-respiro|Basi del respiro;come-ascolta-il-microfono|Come il microfono sente il tuo respiro;come-fare-un-esercizio-di-respirazione|Come fare un esercizio di respirazione;come-leggiamo-le-prove|Come leggiamo le prove;come-nasce-il-punteggio|Come viene valutata una sessione;cosa-facciamo-con-i-dati-condivisi|Cosa facciamo con i dati che condividi;costruire-labitudine|Costruire l’abitudine: i primi trenta giorni;cronologia-riepiloghi-e-traguardi|Cronologia, riepiloghi e traguardi;da-cosa-dipendono-i-suggerimenti|Da cosa dipendono i tuoi suggerimenti;equilibrio-in-tre-passi|Equilibrio in tre passi;espirazione-prolungata|Espirazione prolungata;gestire-i-tuoi-dati|Gestire i tuoi dati;glossario-del-respiro|Glossario del respiro;impostare-un-programma|Impostare un programma e portarlo avanti;kapalabhati|Kapalabhati;la-schermata-di-sessione|Cosa c’è nella schermata di sessione;la-tua-prima-sessione|La tua prima sessione, dall’inizio alla fine;labbra-socchiuse|Respirazione a labbra socchiuse;leggere-il-rapporto|Leggere il rapporto della tua sessione;livelli-di-interfaccia|Rendere l’interfaccia più semplice o più ricca;misurare-le-soglie|Come si misurano le soglie su registrazioni reali;narici-alternate|Narici alternate;nessun-codice-di-terze-parti|Nell’app non c’è codice di terze parti;orientarsi-nellapp|Orientarsi nell’app;prepararsi-a-un-giorno-importante|Prepararsi a un giorno importante;profondo-e-lento|Profondo e lento;promemoria-e-notifiche|Promemoria e notifiche;quale-tecnica-e-quando|Quale tecnica, e quando;quanto-deve-durare-un-esercizio|Quanto deve durare un esercizio di respirazione;quattro-sette-otto|Respirazione 4-7-8;respirare-in-un-momento-di-ansia|Respirare in un momento di ansia;respirazione-coerente|Respirazione coerente;respirazione-diaframmatica|Che cos'è la respirazione diaframmatica;respirazione-prima-di-dormire|Respirare prima di dormire;respirazione-quadrata-in-4-settimane|Respirazione quadrata in 4 settimane;respirazione-quadrata|Respirazione quadrata;respirazione-triangolare|Respirazione triangolare;respiro-da-una-narice|Respiro dalla narice sinistra e dalla narice destra;respiro-dellape-in-28-giorni|Respiro dell’ape in 28 giorni;respiro-dellape|Il respiro dell’ape;respiro-delloceano|Il respiro dell’oceano;respiro-energizzante|Il respiro energizzante;respiro-lungo|Respiro lungo;respiro-rinfrescante|Il respiro rinfrescante;risparmio-batteria|Risparmio batteria;routine-prima-di-dormire|Routine prima di dormire;sbloccare-le-tecniche|Sbloccare le tecniche;schede-da-condividere|Schede da condividere;se-il-respiro-non-viene-sentito|Se il tuo respiro non viene sentito;serie-e-tappe|Serie, tappe e calendario;sessione-condivisa|Sessione condivisa;sessioni-lunghe|Sessioni lunghe;sfondi-e-stagioni|Sfondi, stagioni e momento della giornata;sfruttare-al-massimo-lapp|Sfruttare al massimo l’app;soluklan-su-apple-watch|Soluklan su Apple Watch;soluklan-su-iphone-duo|Soluklan su iPhone Duo;soluklan-sul-tablet|Soluklan sul tablet;soluklan-sul-telefono|Soluklan sul telefono;sospiro-fisiologico|Il sospiro fisiologico;sospiro-in-28-giorni|Sospiro in 28 giorni;tecnica-e-durata|Scegliere una tecnica e una durata;temi-sonori|Temi sonori;trova-il-tuo-ritmo|Trova il tuo ritmo;trovare-il-tuo-ritmo|Trovare il tuo ritmo;widget-e-attivita-live|Widget e attività live",
+    ar: "/dalil/index|الدليل;/khususiya|الخصوصية;/imkaniyat-al-wusul|إمكانية الوصول;/al-jadid|ما الجديد;/dam|الدعم;4-7-8|تنفّس 4-7-8;akbar-faida-min-at-tatbiq|أكبر فائدة من التطبيق;al-amiq-al-batee|عميق وبطيء;al-bayanat-allati-tusharikuha|ماذا نفعل بالبيانات التي تشاركها;al-istidad-li-yawm-muhimm|الاستعداد ليوم مهم;al-jalasat-at-tawila|الجلسات الطويلة;al-jalsa-al-mushtaraka|الجلسة المشتركة;al-khalfiyat-wal-fusul|الخلفيات والفصول والوقت من اليوم;al-widget-wan-nashat-al-mubashir|عناصر الواجهة والنشاط المباشر;an-nafas-al-mubarrid|النفَس المبرِّد;an-nafas-at-taweel|النفَس الطويل;as-sijill-wal-mulakhkhasat|السجلّ والملخّصات والإنجازات;as-silsila-wal-mahattat|السلسلة والمحطّات والتقويم;asasiyyat-at-tanaffus|أساسيات التنفس;ash-shifah-al-maqbuda|تنفّس الشفاه المزمومة;at-tadhkirat-wal-ishaarat|التذكيرات والإشعارات;at-tanaffus-al-hijabi|ما هو التنفّس الحجابي;at-tanaffus-al-murabba-fi-4-asabi|تنفس الصندوق في 4 أسابيع;at-tanaffus-al-murabba|التنفس المربّع;at-tanaffus-al-mutanawib|المنخران بالتناوب;at-tanaffus-al-muthallath|التنفس المثلث;at-tanaffus-al-muttasiq|التنفس المتّسق;at-tanaffus-fi-lahzat-qalaq|التنفّس في لحظة قلق;at-tanaffus-qabla-an-nawm|التنفّس قبل النوم;at-tanahhud-al-fisyuluji|التنهيدة الفسيولوجية;at-tanahhud-fi-28-yawman|التنهيدة في 28 يومًا;at-tanaqqul-fi-at-tatbiq|التنقّل في التطبيق;at-tawazun-fi-thalath-khutuwat|التوازن في ثلاث خطوات;ayy-tamrin-wa-mata|أي تمرين ومتى;az-zafir-at-taweel|الزفير الطويل;bina-al-ada|بناء العادة: الثلاثون يومًا الأولى;bitaqat-al-musharaka|بطاقات المشاركة;fath-at-tamarin-al-muqfala|فتح التمارين المقفلة;fima-tufid-tamarin-at-tanaffus|فيمَ تفيد تمارين التنفّس;idad-barnamij|إنشاء برنامج والاستمرار فيه;idarat-bayanatik|إدارة بياناتك;idha-lam-yusma-nafasuk|إن لم يُسمَع نفَسك;ijad-iqaaik|إيجاد إيقاعك أنت;ikhtiyar-at-tamrin-wal-mudda|اختيار التمرين والمدّة;ithar-ala-iqaik|اعثر على إيقاعك;jalsatuk-al-ula|جلستك الأولى من أوّلها إلى آخرها;kam-daqiqa-yajib-an-yakun-at-tamrin|كم دقيقة ينبغي أن يستمرّ تمرين التنفّس;kapalabhati|كابالاباتي;kayfa-naqra-ad-dalil|كيف نقرأ الدليل;kayfa-tuhsab-ad-daraja|كيف تُحسب درجة الجلسة;kayfa-tumaris-tamrin-tanaffus|كيف تمارس تمرين تنفّس;kayfa-yasma-al-mikrofon|كيف يسمع الميكروفون نفَسك;la-kod-min-taraf-thalith|لا كود من طرف ثالث في التطبيق;min-ayna-tati-al-iqtirahat|على ماذا تتوقّف اقتراحاتك;mustalahat-at-tanaffus|معجم مصطلحات التنفّس;mustawayat-al-wajiha|جعل الواجهة أبسط أو أكمل;nafas-al-muhit|نفَس المحيط;nafas-an-nahla-fi-28-yawman|نفَس النحلة في 28 يومًا;nafas-an-nahla|نفَس النحلة;nafas-at-taqa|نفَس الطاقة;qiraat-at-taqrir|قراءة تقرير الجلسة;qiyas-al-atabat|كيف تُقاس العتبات على تسجيلات حقيقية;rutin-ma-qabla-an-nawm|روتين ما قبل النوم;shashat-al-jalsa|ماذا يوجد على شاشة الجلسة;simat-as-sawt|سمات الصوت;soluklan-ala-al-hatif|Soluklan على الهاتف;soluklan-ala-al-lawhi|Soluklan على الجهاز اللوحي;soluklan-ala-apple-watch|Soluklan على Apple Watch;soluklan-ala-iphone-duo|Soluklan على iPhone Duo;tanaffus-fathat-wahida|نفَس المنخر الأيسر والأيمن;tawfir-al-battariya|توفير البطارية",
+    zh: "/zhinan/index|指南;/yinsi|隐私;/wuzhangai|无障碍;/gengxin|更新内容;/zhichi|支持;28-tian-fengming-huxi-jihua|28 天蜂鸣呼吸计划;28-tian-tanxi-jihua|28 天叹息计划;4-7-8|4-7-8 呼吸;4-zhou-xiangshi-huxi|4 周箱式呼吸;app-daohang|在应用里怎么走;apple-watch-shang-de-soluklan|Apple Watch 上的 Soluklan;beijing-yu-jijie|背景、季节和一天中的时间;chang-huqi|长呼气;chang-shijian-lianxi|长时间练习;dan-bikong-huxi|左鼻孔与右鼻孔呼吸;diyici-lianxi|第一次练习，从头到尾;du-baogao|读懂练习报告;fengming-huxi|蜂鸣呼吸;fenshu-zenme-suan|一次练习的分数怎么算;fenxiang-de-shuju|我们拿分享的数据做什么;fenxiang-kapian|分享卡片;fushi-huxi|什么是腹式呼吸;gongtong-lianxi|共同练习;gongzhen-huxi|共振呼吸;guanli-shuju|管理你的数据;haiyang-huxi|海洋呼吸;huxi-jichu|呼吸基础;huxi-lianxi-you-shenme-yong|呼吸练习到底有什么用;huxi-lianxi-zuo-duo-jiu|呼吸练习做多久合适;huxi-shuyu-biao|呼吸术语表;huxi-ting-bu-dao|呼吸听不到的时候;iphone-duo-shang-de-soluklan|iPhone Duo 上的 Soluklan;jianli-jihua|建立一个计划并坚持下去;jianyi-cong-nali-lai|你的建议取决于什么;jiaolv-shi-de-huxi|焦虑时的呼吸;jiaoti-bikong|交替鼻孔;jiemian-cengji|把界面调简单或调完整;jiesuo-huxifa|解锁呼吸法;jilu-zongjie-chengjiu|记录、小结和成就;lianxi-jiemian|练习界面上都有什么;lianxu-tianshu|连续天数、里程碑和日历;maikefeng-zenme-ting|麦克风怎么听你的呼吸;meiyou-disanfang-daima|应用里没有第三方代码;pingban-shang-de-soluklan|平板上的 Soluklan;qingliang-huxi|清凉呼吸;sanbu-pingheng|三步平衡;sanjiao-huxi|三角呼吸;shen-er-man|深而慢;shengdian|省电;shengguang-tiaoxi|圣光调息;shenglixing-tanxi|生理性叹息;shengyin-zhuti|声音主题;shenme-shihou-zuo-shenme|什么时候做什么;shouji-shang-de-soluklan|手机上的 Soluklan;shuiqian-huxi|睡前的呼吸练习;shuiqian-lianxi|睡前练习;suochun-huxi|缩唇呼吸;tishen-huxi|提神呼吸;tixing-yu-tongzhi|提醒与通知;xiangshi-huxi|箱式呼吸;xiao-zujian|小组件与实时活动;xuan-huxifa-he-shichang|选呼吸法和时长;yangcheng-xiguan|养成习惯：最初的三十天;yong-de-geng-chedi|把这个应用用透;youchang-huxi|悠长呼吸;yuzhi-zenme-ce|阈值是怎么在真实录音上测出来的;zenme-du-zhengju|我们怎么读证据;zenme-zuo-huxi-lianxi|怎么做呼吸练习;zhaodao-ziji-de-jiezou|找到你自己的节奏;zhongyao-rizi-zhunbei|重要日子准备;ziji-de-jiezou|找到你自己的节奏",
+    ru: "/rukovodstvo/index|Руководство;/konfidencialnost|Конфиденциальность;/dostupnost|Универсальный доступ;/chto-novogo|Что нового;/podderzhka|Поддержка;4-7-8|Дыхание 4-7-8;balans-v-tri-shaga|Баланс в три шага;bodryashchee-dyhanie|Бодрящее дыхание;chto-my-delaem-s-dannymi|Что мы делаем с переданными данными;diafragmalnoe-dyhanie|Что такое диафрагмальное дыхание;dlinnoe-dyhanie|Длинное дыхание;dlya-chego-dyhatelnye-uprazhneniya|Для чего нужны дыхательные упражнения;dolgie-sessii|Долгие сессии;dolgiy-vydoh|Долгий выдох;dyhanie-ne-slyshno|Если дыхание не слышно;dyhanie-pchely-za-28-dney|Дыхание пчелы за 28 дней;dyhanie-pchely|Дыхание пчелы;dyhanie-pered-snom|Дыхание перед сном;dyhanie-v-trevozhnyy-moment|Дыхание в тревожный момент;ekonomiya-zaryada|Экономия заряда;ekran-sessii|Что на экране сессии;fiziologicheskiy-vzdoh|Физиологический вздох;fony-i-sezony|Фоны, времена года и время суток;gluboko-i-medlenno|Глубоко и медленно;istoriya-svodki-dostizheniya|История, сводки и достижения;kak-chitat-otchyot|Как читать отчёт сессии;kak-delat-dyhatelnoe-uprazhnenie|Как делать дыхательное упражнение;kak-izmeryayutsya-porogi|Как пороги измеряются на настоящих записях;kak-my-chitaem-issledovaniya|Как мы читаем исследования;kak-nastroit-programmu|Как завести программу и не бросить;kak-otkryvayutsya-tekhniki|Как открываются техники;kak-schitaetsya-ocenka|Как считается оценка сессии;kak-slushaet-mikrofon|Как микрофон слышит твоё дыхание;kak-ustroeno-prilozhenie|Как устроено приложение;kak-zakrepit-privychku|Как закрепить привычку: первые тридцать дней;kakaya-tekhnika-kogda|Какая техника и когда;kapalabhati|Капалабхати;kartochki-podelitsya|Карточки, чтобы поделиться;kogerentnoe-dyhanie|Когерентное дыхание;kvadratnoe-dyhanie-za-4-nedeli|Квадратное дыхание за 4 недели;kvadratnoe-dyhanie|Квадратное дыхание;maksimum-ot-prilozheniya|Как взять от приложения максимум;napominaniya-i-uvedomleniya|Напоминания и уведомления;naydi-svoy-temp|Найди свой темп;net-chuzhogo-koda|В приложении нет чужого кода;odna-nozdrya|Дыхание левой и правой ноздрёй;ohlazhdayushchee-dyhanie|Охлаждающее дыхание;okeanicheskoe-dyhanie|Океаническое дыхание;osnovy-dyhaniya|Основы дыхания;otkuda-berutsya-sovety|От чего зависят твои подсказки;pervaya-sessiya|Первая сессия от начала до конца;podgotovka-k-vazhnomu-dnyu|Подготовка к важному дню;poperemennye-nozdri|Попеременные ноздри;ritual-pered-snom|Ритуал перед сном;seriya-i-vekhi|Серия, вехи и календарь;skolko-dolzhno-dlitsya-uprazhnenie|Сколько должно длиться дыхательное упражнение;slovar-dyhatelnyh-terminov|Словарь дыхательных терминов;soluklan-na-apple-watch|Soluklan на Apple Watch;soluklan-na-iphone-duo|Soluklan на iPhone Duo;soluklan-na-planshete|Soluklan на планшете;soluklan-na-telefone|Soluklan на телефоне;sovmestnaya-sessiya|Совместная сессия;svoy-temp|Свой темп;szhatye-guby|Дыхание сжатыми губами;treugolnoe-dyhanie|Треугольное дыхание;upravlenie-dannymi|Управление данными;urovni-interfeysa|Сделать интерфейс проще или полнее;vidzhety|Виджеты и Live Activity;vybor-tekhniki-i-dliny|Выбор техники и длительности;vzdoh-za-28-dney|Вздох за 28 дней;zvukovye-temy|Звуковые темы",
+    ja: "/gaido/index|ガイド;/puraibashi|プライバシー;/akusesibiriti|アクセシビリティ;/koshin-rireki|更新履歴;/sapoto|サポート;28-nichikan-hamingu-kokyu|28日間ハミング呼吸プログラム;28-nichikan-tameiki|28日間ため息プログラム;3-suteppu-no-baransu|3ステップのバランス;4-7-8-kokyuho|4-7-8呼吸法;4-shukan-bokkusu-kokyu|4週間ボックス;apple-watch-de-soluklan|Apple WatchでSoluklan;apuri-no-gamen-ido|アプリの画面を移動する;apuri-wo-ikasu-kotsu|アプリを最大限に活かすには;bokkusu-kokyu|ボックス呼吸;deta-no-kanri|データの管理;dono-kokyuho-wo-itsu|どの呼吸法をいつ行うか;enaji-kokyu|エナジー呼吸;fuan-na-toki-no-kokyu|不安なときの呼吸;fukaku-yukkuri-kokyu|深くゆっくり呼吸;haikei-to-kisetsu|背景、季節、時間帯;hajimete-no-sesshon|はじめてのセッション：最初から最後まで;hamingu-kokyu|ハミング呼吸;hyoji-reberu|表示をシンプルにする、または広げる;iphone-duo-de-soluklan|iPhone DuoでSoluklan;issho-ni-sesshon|一緒にセッション;jibun-no-pesu-no-mitsukekata|自分のペースの見つけ方;jibun-no-pesu-wo-mitsukeru|自分のペースを見つける;kapalabhati|カパラバティ;katahana-kogo-kokyu|片鼻交互呼吸;katahana-kokyu|左鼻呼吸と右鼻呼吸;kohirento-kokyu|コヒーレント呼吸;kokyu-ekusasaizu-no-yarikata|呼吸エクササイズのやり方;kokyu-ekusasaizu-wa-nani-ni-yakudatsu|呼吸エクササイズは何に役立つのか;kokyu-ekusasaizu-wa-nanpun|呼吸エクササイズは何分がいい？;kokyu-ga-kikoenai-toki|呼吸が聞こえないとき;kokyu-no-kihon|呼吸の基本;kokyu-yogoshu|呼吸の用語集;kokyuho-to-jikan-no-erabikata|呼吸法と長さの選び方;konkyo-no-yomikata|根拠をどう読んでいるか;kuchisubome-kokyu|口すぼめ呼吸;kuringu-kokyu|クーリング呼吸;kyoyu-deta-no-atsukai|共有されたデータをどう扱っているか;maiku-no-kikitorikata|マイクはどうやって呼吸を聞き取っているか;nagai-sesshon|長いセッション;nemuru-mae-no-kokyu|眠る前の呼吸エクササイズ;nemuru-mae-no-shukan|眠る前の習慣;okakumaku-kokyu|横隔膜呼吸とは;osusume-no-kimarikata|おすすめは何で決まるか;oto-no-tema|音のテーマ;puroguramu-no-hajimekata|プログラムの設定と続け方;renzoku-kiroku-to-mairusuton|連続記録、マイルストーン、カレンダー;repoto-no-yomikata|セッションレポートの読み方;rimainda-to-tsuchi|リマインダーと通知;rireki-matome-jisseki|履歴、まとめ、実績;rokku-kaijo|ロックされた呼吸法を解除する;rongu-buresu|ロングブレス;rongu-koki|ロング呼気;sadopati-kodo-nashi|アプリにサードパーティのコードはありません;seiriteki-tameiki|生理的ため息;sesshon-gamen|セッション画面にあるもの;shea-kado|シェアカード;shikiichi-no-hakarikata|しきい値は実際の録音でどう測っているか;shodenryoku|省電力;shukan-zukuri|習慣をつくる：最初の30日;sukoa-no-keisan|セッションのスコアのつけ方;sumatofon-de-soluklan|スマートフォンでSoluklan;taburetto-de-soluklan|タブレットでSoluklan;taisetsu-na-hi-no-junbi|大切な日の準備;toraianguru-kokyu|トライアングル呼吸;umi-no-kokyu|海の呼吸;wijetto-to-raibu-akutibiti|ウィジェットとライブアクティビティ",
+    pt: "/guia/index|Guia;/privacidade|Privacidade;/acessibilidade|Acessibilidade;/novidades|Novidades;/suporte|Suporte;a-tela-da-sessao|O que há na tela da sessão;aproveitando-ao-maximo-o-app|Aproveitando ao máximo o app;cartoes-para-compartilhar|Cartões para compartilhar;como-a-pontuacao-e-calculada|Como uma sessão é pontuada;como-fazer-um-exercicio-de-respiracao|Como fazer um exercício de respiração;como-lemos-as-evidencias|Como lemos as evidências;como-o-microfone-escuta|Como o microfone ouve sua respiração;como-os-limiares-sao-medidos|Como os limiares são medidos com gravações reais;criando-o-habito|Criando o hábito: os primeiros trinta dias;de-onde-vem-as-sugestoes|De onde vêm as suas sugestões;desbloquear-tecnicas|Desbloquear técnicas;economia-de-bateria|Economia de bateria;encontrando-seu-ritmo|Encontrando seu ritmo;encontre-seu-ritmo|Encontre Seu Ritmo;equilibrio-em-tres-passos|Equilíbrio em Três Passos;expiracao-prolongada|Expiração Prolongada;fundamentos-da-respiracao|Fundamentos da Respiração;fundos-e-estacoes|Fundos, estações e hora do dia;gerenciando-seus-dados|Gerenciando seus dados;glossario-da-respiracao|Glossário da respiração;historico-resumos-e-conquistas|Histórico, resumos e conquistas;kapalabhati|Kapalabhati;labios-franzidos|Respiração com Lábios Franzidos;lembretes-e-notificacoes|Lembretes e notificações;lendo-o-relatorio|Lendo o relatório da sessão;montar-um-programa|Montar um programa e mantê-lo;narinas-alternadas|Respiração por Narinas Alternadas;navegando-pelo-app|Navegando pelo app;niveis-de-interface|Deixar a interface mais simples ou mais completa;o-que-fazemos-com-os-dados-compartilhados|O que fazemos com os dados que você compartilha;para-que-servem-os-exercicios-de-respiracao|Para que servem os exercícios de respiração;preparacao-para-o-grande-dia|Preparação para o Grande Dia;profunda-e-lenta|Profunda e Lenta;qual-tecnica-e-quando|Qual técnica e quando;quanto-tempo-deve-durar-um-exercicio-de-respiracao|Quanto tempo deve durar um exercício de respiração;quatro-sete-oito|Respiração 4-7-8;respiracao-coerente|Respiração Coerente;respiracao-da-abelha-em-28-dias|Respiração da Abelha em 28 dias;respiracao-da-abelha|Respiração da Abelha;respiracao-diafragmatica|O que é a respiração diafragmática;respiracao-do-oceano|Respiração do Oceano;respiracao-energizante|Respiração Energizante;respiracao-longa|Respiração Longa;respiracao-por-uma-narina|Respiração pela Narina Esquerda e pela Narina Direita;respiracao-quadrada-em-4-semanas|Respiração Quadrada em 4 semanas;respiracao-quadrada|Respiração Quadrada;respiracao-refrescante|Respiração Refrescante;respiracao-triangular|Respiração Triangular;respirar-antes-de-dormir|Exercício de respiração antes de dormir;respirar-num-momento-de-ansiedade|Respirar num momento de ansiedade;rotina-antes-de-dormir|Rotina antes de dormir;se-sua-respiracao-nao-e-ouvida|Se sua respiração não é ouvida;sem-codigo-de-terceiros|Sem código de terceiros no app;sequencia-e-marcos|Sequência, marcos e calendário;sessao-conjunta|Sessão conjunta;sessoes-longas|Sessões longas;soluklan-no-apple-watch|Soluklan no Apple Watch;soluklan-no-celular|Soluklan no celular;soluklan-no-iphone-duo|Soluklan no iPhone Duo;soluklan-no-tablet|Soluklan no tablet;sua-primeira-sessao|Sua primeira sessão, do início ao fim;suspiro-em-28-dias|Suspiro em 28 dias;suspiro-fisiologico|Suspiro Fisiológico;tecnica-e-duracao|Escolher técnica e duração;temas-de-som|Temas de som;widgets-e-atividade-ao-vivo|Widgets e Atividade ao Vivo",
+    id: "/panduan/index|Panduan;/privasi|Privasi;/aksesibilitas|Aksesibilitas;/yang-baru|Yang baru;/bantuan|Bantuan;28-hari-desahan|28 Hari Desahan;28-hari-napas-lebah|28 Hari Napas Lebah;4-minggu-pernapasan-kotak|4 Minggu Kotak;berapa-lama-latihan-pernapasan|Berapa menit latihan pernapasan sebaiknya;bernapas-saat-cemas|Bernapas saat cemas;bernapas-sebelum-tidur|Latihan pernapasan sebelum tidur;cara-kami-membaca-bukti|Cara kami membaca bukti;cara-melakukan-latihan-pernapasan|Cara melakukan latihan pernapasan;cara-mengukur-ambang-batas|Cara ambang diukur dengan rekaman nyata;cara-mikrofon-mendengar|Cara mikrofon mendengar napasmu;cara-skor-dihitung|Cara sebuah sesi diberi skor;dalam-dan-lambat|Dalam dan Lambat;dari-mana-saran-berasal|Apa yang menentukan saran untukmu;dasar-dasar-pernapasan|Dasar Pernapasan;data-yang-kamu-bagikan|Apa yang kami lakukan dengan data yang kamu bagikan;desahan-fisiologis|Desahan Fisiologis;embusan-panjang|Embusan Panjang;glosarium-pernapasan|Glosarium pernapasan;hemat-baterai|Hemat baterai;jika-napasmu-tidak-terdengar|Jika napasmu tidak terdengar;kapalabhati|Kapalabhati;kartu-berbagi|Kartu berbagi;latar-dan-musim|Latar, musim, dan waktu dalam sehari;layar-sesi|Apa saja yang ada di layar sesi;memaksimalkan-aplikasi|Memaksimalkan aplikasi;membaca-laporan|Membaca laporan sesi;membangun-kebiasaan|Membangun kebiasaan: tiga puluh hari pertama;membuka-teknik-terkunci|Membuka teknik yang terkunci;memilih-teknik-dan-durasi|Memilih teknik dan durasi;menemukan-tempomu-sendiri|Menemukan tempomu sendiri;mengelola-datamu|Mengelola datamu;menjelajahi-aplikasi|Menjelajahi aplikasi;menyiapkan-program|Menyiapkan dan menjalani program;napas-bibir-mengerucut|Napas Bibir Mengerucut;napas-energi|Napas Energi;napas-hidung-bergantian|Napas Hidung Bergantian;napas-lebah|Napas Lebah;napas-panjang|Napas Panjang;napas-pendingin|Napas Pendingin;napas-samudra|Napas Samudra;napas-satu-lubang-hidung|Napas Hidung Kiri dan Napas Hidung Kanan;pengingat-dan-notifikasi|Pengingat dan notifikasi;pernapasan-4-7-8|Pernapasan 4-7-8;pernapasan-diafragma|Apa itu pernapasan diafragma;pernapasan-koheren|Pernapasan Koheren;pernapasan-kotak|Pernapasan Kotak;pernapasan-segitiga|Pernapasan Segitiga;persiapan-hari-penting|Persiapan Hari Penting;riwayat-ringkasan-dan-pencapaian|Riwayat, ringkasan, dan pencapaian;rutinitas-sebelum-tidur|Rutinitas Sebelum Tidur;seimbang-dalam-tiga-langkah|Seimbang dalam Tiga Langkah;sesi-bersama|Sesi bersama;sesi-panjang|Sesi panjang;sesi-pertamamu|Sesi pertamamu: dari awal sampai akhir;soluklan-di-apple-watch|Soluklan di Apple Watch;soluklan-di-iphone-duo|Soluklan di iPhone Duo;soluklan-di-ponsel|Soluklan di ponsel;soluklan-di-tablet|Soluklan di tablet;streak-dan-tonggak|Streak, tonggak, dan kalender;tanpa-kode-pihak-ketiga|Tidak ada pihak ketiga di aplikasi;teknik-mana-dan-kapan|Teknik mana dan kapan;tema-suara|Tema suara;temukan-tempomu-sendiri|Temukan Tempomu;tingkat-tampilan|Menyederhanakan atau membuka tampilan antarmuka;untuk-apa-latihan-pernapasan|Untuk apa latihan pernapasan;widget-dan-aktivitas-langsung|Widget dan Aktivitas Langsung"
+  };
+  // DIZIN:SON
+
+
+  var kok = document.documentElement;
+
+  // --- Dil: önce adresin dil klasörü, sonra sitede seçilmiş dil, sonra tarayıcı dili ---
+  function bul(k) { k = (k || "").slice(0, 2).toLowerCase(); return METIN.hasOwnProperty(k) ? k : ""; }
+  var dil = "";
+  var klasor = location.pathname.split("/")[1] || "";
+  if (klasor.length === 2 && klasor !== "tr") dil = bul(klasor);
+  if (!dil) { try { dil = bul(localStorage.getItem("soluklan-dil")); } catch (e) {} }
+  if (!dil) {
+    var istekler = navigator.languages || [navigator.language || ""];
+    for (var j = 0; j < istekler.length && !dil; j++) dil = bul(istekler[j]);
+  }
+  if (!dil) dil = "en";
+
+  var m = METIN[dil];
+  kok.lang = m.kod;
+  kok.dir = m.yon || "ltr";
+  document.title = m.sekme + " — Soluklan";
+  var adres = { ana: m.kok, rehber: m.kok + m.rehber, destek: m.kok + m.destek, gizlilik: m.kok + m.gizlilik, indir: "/indir/" };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-href]"), function (a) {
+    a.setAttribute("href", adres[a.getAttribute("data-href")]);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-m]"), function (el) {
+    var k = el.getAttribute("data-m");
+    el.textContent = m.hasOwnProperty("ad_" + k) ? m["ad_" + k] : m[k];
+  });
+
+  // --- Bunu mu arıyordun? --------------------------------------------------------------
+  // Gidilmek istenen adres sözcüklerine ayrılır, dizindeki yol ve başlıklarla bulanık
+  // eşleştirilir (yazım hatası, eksik ek, birleşik yazım). En iyi 1-3 sonuç gösterilir.
+  function yalin(t) {
+    return String(t).replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase()
+      .replace(/ı/g, "i").replace(/ß/g, "ss").replace(/æ/g, "ae").replace(/œ/g, "oe")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+  function sozcukler(t) { return yalin(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean); }
+  function uzaklik(a, b) { // harf değişimi dahil düzenleme uzaklığı
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  }
+  function benzer(a, b) {
+    if (a === b) return 1;
+    if (a.length >= 4 && b.length > a.length && b.indexOf(a) === 0) return .9;
+    if (b.length >= 4 && a.length > b.length && a.indexOf(b) === 0) return .85;
+    var s = 1 - uzaklik(a, b) / Math.max(a.length, b.length);
+    return s >= .6 ? s : 0;
+  }
+  function enIyi(t, liste) { var e = 0; for (var i = 0; i < liste.length; i++) e = Math.max(e, benzer(t, liste[i])); return e; }
+  function ortalama(a) { var t = 0; for (var i = 0; i < a.length; i++) t += a[i]; return a.length ? t / a.length : 0; }
+
+  // Aranan sözcükler: dil klasörü, rehber klasörleri, "index" ve ".html" atılır
+  var KLASORLER = { index: 1, html: 1, htm: 1, konu: 1, topic: 1, www: 1 };
+  for (var d0 in METIN) { KLASORLER[d0] = 1; KLASORLER[METIN[d0].rehber.replace(/\/$/, "")] = 1; }
+  var yolDili = "tr";
+  var parcalar = (function () { var p = location.pathname; try { p = decodeURIComponent(p); } catch (e) {} return p; })()
+    .replace(/\.html?$/i, "").split("/").filter(Boolean);
+  if (parcalar.length && METIN.hasOwnProperty(parcalar[0].toLowerCase()) && parcalar[0].length === 2) yolDili = parcalar[0].toLowerCase();
+  var aranan = [];
+  parcalar.forEach(function (p) { sozcukler(p).forEach(function (w) { if (!KLASORLER[w]) aranan.push(w); }); });
+  var bitisik = aranan.join("");
+
+  var oneriler = [];
+  if (aranan.length && bitisik.length >= 3) {
+    var adaylar = [];
+    for (var dd in DIZIN) {
+      if (!DIZIN.hasOwnProperty(dd) || !METIN[dd]) continue;
+      DIZIN[dd].split(";").forEach(function (k) {
+        var ay = k.indexOf("|"), yol = k.slice(0, ay), baslik = k.slice(ay + 1);
+        var yolSoz = sozcukler(yol).filter(function (w) { return !KLASORLER[w]; });
+        var hepsi = yolSoz.concat(sozcukler(baslik));
+        var kapsa = ortalama(aranan.map(function (w) { return enIyi(w, hepsi); }));
+        var karsi = ortalama(yolSoz.map(function (w) { return enIyi(w, aranan); }));
+        var bb = benzer(bitisik, yolSoz.join(""));
+        var puan = Math.max(.7 * kapsa + .3 * karsi, bb >= .75 ? bb : 0);
+        if (puan < .62) return;
+        puan += (dd === yolDili ? .05 : 0) + (dd === dil ? .03 : 0);
+        var mk = METIN[dd], adr = yol.charAt(0) === "/"
+          ? mk.kok + yol.slice(1).replace(/(^|\/)index$/, "$1") + (/(^|\/)index$/.test(yol) ? "" : ".html")
+          : mk.kok + mk.rehber + yol + ".html";
+        adaylar.push({ dil: dd, puan: puan, adres: adr, baslik: baslik });
+      });
+    }
+    adaylar.sort(function (a, b) { return b.puan - a.puan; });
+    if (adaylar.length) {
+      var ilk = adaylar[0];
+      oneriler = adaylar.filter(function (a) { return a.dil === ilk.dil && a.puan >= ilk.puan - .15; }).slice(0, 3);
+    }
+  }
+  if (oneriler.length) {
+    var ul = document.getElementById("oneri-liste");
+    oneriler.forEach(function (o) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = o.adres; a.textContent = o.baslik;
+      if (o.dil !== dil) { a.lang = METIN[o.dil].kod; a.dir = METIN[o.dil].yon || "ltr"; }
+      li.appendChild(a); ul.appendChild(li);
+    });
+    ul.parentNode.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
